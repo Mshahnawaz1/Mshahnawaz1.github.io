@@ -477,6 +477,42 @@ details[open] > :not(summary) { animation: unfold 0.4s var(--ease); }
 }
 
 /* ==========================================================================
+   SKILL LOGO STRIP
+   ========================================================================== */
+/* Spans the full column and sits above it, hiding the dotted side rails here */
+#tech-logos {
+    position: relative;
+    z-index: 1;
+    margin: 28px calc(var(--gutter) * -1) 0;
+    padding: 0 var(--gutter);
+    background: var(--bg);
+    transition: background-color 0.3s;
+}
+/* Logos fade in at the left edge and out at the right */
+.logo-strip {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent);
+}
+.logo-track { display: flex; width: max-content; animation: logo-loop 40s linear infinite; }
+.logo-strip:hover .logo-track { animation-play-state: paused; }
+/* Moving from -50% to 0 travels left to right */
+@keyframes logo-loop { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+.logo-group { display: flex; list-style: none; }
+.logo-group li { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 84px; padding: 4px 0; }
+.logo-tile {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    background: #fff;   /* light in both themes so dark brand colours stay visible */
+}
+.logo-tile img { width: 24px; height: 24px; object-fit: contain; }
+.logo-name { font-family: var(--font-mono); font-size: var(--text-2xs); color: var(--fg-3); white-space: nowrap; }
+
+/* ==========================================================================
    PROJECT CARDS
    ========================================================================== */
 .cards {

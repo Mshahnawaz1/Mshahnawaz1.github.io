@@ -1,0 +1,28 @@
+---
+// Colour logos from Devicon (MIT); LangChain, LangGraph, Pydantic and Hugging Face
+// come from Simple Icons (CC0), filled with a brand colour
+const icons = import.meta.glob<string>('../assets/logos/*.svg', { query: '?url', import: 'default', eager: true });
+
+const skills = [
+  ['python', 'Python'], ['javascript', 'JavaScript'], ['fastapi', 'FastAPI'], ['flask', 'Flask'],
+  ['langchain', 'LangChain'], ['langgraph', 'LangGraph'], ['huggingface', 'Hugging Face'], ['pydantic', 'Pydantic'],
+  ['react', 'React'], ['postgresql', 'PostgreSQL'], ['supabase', 'Supabase'], ['redis', 'Redis'],
+  ['docker', 'Docker'], ['git', 'Git'], ['linux', 'Linux'],
+].map(([slug, name]) => ({ name, src: icons[`../assets/logos/${slug}.svg`] }));
+---
+
+<div class="logo-strip">
+  <div class="logo-track">
+    {/* Two identical groups make the loop seamless; the copy is hidden from screen readers */}
+    {[false, true].map((copy) => (
+      <ul class="logo-group" aria-hidden={copy ? 'true' : undefined}>
+        {skills.map((skill) => (
+          <li>
+            <span class="logo-tile"><img src={skill.src} alt="" width="24" height="24" /></span>
+            <span class="logo-name">{skill.name}</span>
+          </li>
+        ))}
+      </ul>
+    ))}
+  </div>
+</div>

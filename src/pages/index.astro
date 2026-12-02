@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Banner from '../components/Banner.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import MusicPlayer from '../components/MusicPlayer.astro';
+import SkillMarquee from '../components/SkillMarquee.astro';
 import BlogList from '../components/BlogList.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import GithubActivity from '../components/GithubActivity.astro';
@@ -124,6 +125,10 @@ const projects = await getProjects();
                   </details>
               </div>
           </article>
+      </section>
+
+      <section id="tech-logos" aria-label="Core technologies">
+          <SkillMarquee />
       </section>
 
       <section id="projects">
