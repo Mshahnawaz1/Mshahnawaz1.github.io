@@ -1,0 +1,111 @@
+---
+// Public domain recordings from Wikimedia Commons
+const tracks = [
+  { title: 'Eine kleine Nachtmusik, Allegro', artist: 'Mozart', src: '/mozart-allegro.mp3' },
+  { title: 'Rondo alla Turca (Turkish March)', artist: 'Mozart', src: '/mozart-turkish-march.mp3' },
+  { title: 'Für Elise', artist: 'Beethoven', src: '/beethoven-fur-elise.mp3' },
+];
+---
+
+<div class="player" id="player" data-tracks={JSON.stringify(tracks)}>
+  <div class="player-head">
+    <div class="player-track" id="music-track" aria-live="polite">
+      <p class="player-title" id="music-title">{tracks[0].title}</p>
+      <p class="player-artist" id="music-artist">{tracks[0].artist}</p>
+    </div>
+    <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i></span>
+  </div>
+
+  <input class="seek" id="music-seek" type="range" min="0" max="1000" value="0" aria-label="Seek music">
+
+  <div class="player-foot">
+    <span id="music-current">0:00</span>
+    <div class="player-controls">
+      <button class="player-btn" id="music-prev" type="button" aria-label="Previous track">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2.5v14H6zM19 5v14l-9.5-7Z"/></svg>
+      </button>
+      <button class="icon-btn" id="music-toggle" type="button" aria-label="Play music">
+        <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7Z"/></svg>
+        <svg class="pause-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+      </button>
+      <button class="player-btn" id="music-next" type="button" aria-label="Next track">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.5 5H18v14h-2.5zM5 5l9.5 7L5 19Z"/></svg>
+      </button>
+    </div>
+    <span id="music-duration">--:--</span>
+  </div>
+
+  <audio id="music" src={tracks[0].src} preload="metadata"></audio>
+</div>
+
+<script>
+  const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+  const player = $('player');
+  const audio = $<HTMLAudioElement>('music');
+  const button = $('music-toggle');
+  const seek = $<HTMLInputElement>('music-seek');
+  const tracks: { title: string; artist: string; src: string }[] = JSON.parse(player.dataset.tracks!);
+
+  let index = 0;
+  let frame = 0;
+
+  const format = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  const play = () => audio.play().catch(() => {});
+
+  function render() {
+    const ratio = audio.duration ? audio.currentTime / audio.duration : 0;
+    seek.value = String(ratio * 1000);
+    seek.style.setProperty('--progress', `${ratio * 100}%`);
+    seek.setAttribute('aria-valuetext', format(audio.currentTime));
+    $('music-current').textContent = format(audio.currentTime);
+    $('music-duration').textContent = audio.duration ? format(audio.duration) : '--:--';
+  }
+
+  // Redraw every frame while playing so the bar fills smoothly
+  function tick() {
+    cancelAnimationFrame(frame);
+    render();
+    if (!audio.paused) frame = requestAnimationFrame(tick);
+  }
+
+  // step is 1 (next) or -1 (previous); the list wraps at both ends
+  function change(step: number, autoplay = !audio.paused) {
+    index = (index + step + tracks.length) % tracks.length;
+    const track = tracks[index];
+    audio.src = track.src;
+    $('music-title').textContent = track.title;
+    $('music-artist').textContent = track.artist;
+    $('music-track').animate(
+      [{ opacity: 0, transform: `translateX(${step * 8}px)` }, { opacity: 1, transform: 'none' }],
+      { duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 300, easing: 'ease-out' },
+    );
+    render();
+    if (autoplay) play();
+  }
+
+  button.addEventListener('click', () => (audio.paused ? play() : audio.pause()));
+  $('music-next').addEventListener('click', () => change(1));
+  // As in most players, "previous" first restarts a track that is under way
+  $('music-prev').addEventListener('click', () => {
+    if (audio.currentTime > 3) audio.currentTime = 0;
+    else change(-1);
+  });
+  audio.addEventListener('ended', () => change(1, true));
+
+  seek.addEventListener('input', () => {
+    if (audio.duration) audio.currentTime = (Number(seek.value) / 1000) * audio.duration;
+    render();
+  });
+
+  // Follow the audio's own events so media keys keep the player in sync
+  for (const type of ['play', 'pause']) {
+    audio.addEventListener(type, () => {
+      player.classList.toggle('playing', !audio.paused);
+      button.setAttribute('aria-label', audio.paused ? 'Play music' : 'Pause music');
+      tick();
+    });
+  }
+
+  for (const type of ['loadedmetadata', 'timeupdate']) audio.addEventListener(type, render);
+  render(); // metadata may have loaded before this script ran
+</script>

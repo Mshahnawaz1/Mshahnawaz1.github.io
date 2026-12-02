@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Banner from '../components/Banner.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
+import MusicPlayer from '../components/MusicPlayer.astro';
 import BlogList from '../components/BlogList.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import GithubActivity from '../components/GithubActivity.astro';
@@ -69,6 +70,10 @@ const projects = await getProjects();
               </a>
           </div>
       </header>
+
+      <section id="music-player" aria-label="Music">
+          <MusicPlayer />
+      </section>
 
       <section id="experience">
           <h2 class="heading">Experience</h2>

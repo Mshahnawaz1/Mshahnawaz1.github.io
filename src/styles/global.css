@@ -310,6 +310,103 @@ html[data-theme="light"] .sun-icon { display: none; }
 .icon-btn svg { width: 16px; height: 16px; }
 
 /* ==========================================================================
+   MUSIC PLAYER
+   ========================================================================== */
+#music-player { padding: 24px 28px 0; }
+.player {
+    padding: 8px 16px 6px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    transition: border-color 0.3s;
+}
+.player.playing { border-color: var(--line-strong); }
+.player-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.player-track { display: flex; align-items: baseline; gap: 8px; min-width: 0; white-space: nowrap; }
+.player-title { overflow: hidden; text-overflow: ellipsis; }
+.player-title { font-size: var(--text-sm); font-weight: 600; color: var(--fg); }
+.player-artist { flex-shrink: 0; font-size: var(--text-xs); color: var(--fg-3); }
+.player-controls { display: flex; align-items: center; gap: 10px; }
+.player-btn {
+    width: 24px;
+    height: 24px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--fg-2);
+    transition: color 0.2s, background-color 0.2s, transform 0.15s;
+}
+.player-btn:hover { color: var(--fg); background: var(--tile); }
+.player-btn:active { transform: scale(0.92); }
+.player-btn svg { width: 14px; height: 14px; }
+.player .icon-btn { width: 28px; height: 28px; border-radius: 50%; }
+.player .icon-btn svg { width: 14px; height: 14px; }
+.player .pause-icon,
+.player.playing .play-icon { display: none; }
+.player.playing .pause-icon { display: block; }
+
+/* Bars rest as dots when paused and sway gently while playing */
+.equalizer { display: flex; align-items: center; gap: 3px; flex-shrink: 0; height: 14px; }
+.equalizer i {
+    width: 2px;
+    height: 100%;
+    border-radius: 1px;
+    background: var(--fg-3);
+    transform: scaleY(0.15);
+    transition: transform 0.4s var(--ease), background-color 0.4s;
+}
+.playing .equalizer i { background: var(--fg); animation: sway 1s ease-in-out infinite alternate; }
+.playing .equalizer i:nth-child(2) { animation-delay: -0.65s; }
+.playing .equalizer i:nth-child(3) { animation-delay: -0.35s; }
+@keyframes sway { from { transform: scaleY(0.25); } to { transform: scaleY(0.9); } }
+
+/* Progress bar: a range input, filled up to --progress */
+.seek {
+    --progress: 0%;
+    display: block;
+    width: 100%;
+    height: 12px;
+    margin-top: 2px;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+}
+.seek::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(to right, var(--fg) var(--progress), var(--line) var(--progress));
+}
+.seek::-moz-range-track { height: 4px; border-radius: 2px; background: var(--line); }
+.seek::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--fg); }
+.seek::-webkit-slider-thumb {
+    appearance: none;
+    width: 10px;
+    height: 10px;
+    margin-top: -3px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--fg);
+    transform: scale(0);
+    transition: transform 0.2s var(--ease);
+}
+.seek::-moz-range-thumb { width: 10px; height: 10px; border: 0; border-radius: 50%; background: var(--fg); transform: scale(0); transition: transform 0.2s var(--ease); }
+.player:hover .seek::-webkit-slider-thumb,
+.seek:focus-visible::-webkit-slider-thumb { transform: scale(1); }
+.player:hover .seek::-moz-range-thumb,
+.seek:focus-visible::-moz-range-thumb { transform: scale(1); }
+
+.player-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    color: var(--fg-3);
+    font-variant-numeric: tabular-nums;
+}
+.player-foot > span { min-width: 34px; }
+.player-foot > span:last-child { text-align: right; }
+
+/* ==========================================================================
    ENTRIES: EXPERIENCE, PROJECTS, EDUCATION
    ========================================================================== */
 .entry {
@@ -609,11 +706,13 @@ html[data-theme="dark"] .astro-code span { color: var(--shiki-dark); }
 @media (prefers-reduced-motion: reduce) {
     .reveal { opacity: 1; transform: none; transition: none; }
     .marquee-track { animation: none; }
+    .playing .equalizer i { animation: none; transform: scaleY(0.6); }
 }
 
 @media (max-width: 640px) {
     :root { --gutter: 16px; --text-xl: 1.35rem; --text-display: 1.4rem; }
     .banner { height: 130px; }
+    #music-player { padding-inline: 14px; }
     .banner-clock { right: 10px; bottom: 8px; }
     .profile { gap: 14px; }
     .avatar { width: 72px; height: 72px; }
