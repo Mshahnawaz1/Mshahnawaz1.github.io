@@ -17,9 +17,9 @@ export const person = {
   image: `${SITE}/profile.png`,
   jobTitle: 'Backend AI Engineer',
   description:
-    'Backend AI engineer in Bengaluru building LLM agents, RAG pipelines and FastAPI services. Backend AI Intern at dots.in; previously AI Engineering Intern at Flyrank.ai.',
+    'Backend AI engineer in Bengaluru building LLM agents, RAG pipelines and FastAPI services. AI Developer Intern at Dotsin.ai; previously AI Engineering Intern at Flyrank.ai.',
   address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressCountry: 'IN' },
-  worksFor: { '@type': 'Organization', name: 'dots.in' },
+  worksFor: { '@type': 'Organization', name: 'Dotsin.ai' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Guru Ghasidas Vishwavidyalaya' },
   knowsAbout: [
     'Python', 'FastAPI', 'LangChain', 'LangGraph', 'Retrieval-augmented generation', 'LLM agents',

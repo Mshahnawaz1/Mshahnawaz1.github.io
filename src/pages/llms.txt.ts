@@ -7,7 +7,7 @@ export const GET: APIRoute = async () => {
   const lines = [
     '# Mohammad Shahnawaz',
     '',
-    '> Backend AI engineer in Bengaluru, India. Builds LLM agents, RAG pipelines and FastAPI services. Backend AI Intern at dots.in (Nov 2026 to present); previously AI Engineering Intern at Flyrank.ai.',
+    '> Backend AI engineer in Bengaluru, India. Builds LLM agents, RAG pipelines and FastAPI services. AI Developer Intern at Dotsin.ai (Nov 2026 to present); previously AI Engineering Intern at Flyrank.ai.',
     '',
     '## About',
     `- [Portfolio home](${SITE}/): experience, projects, open source contributions, skills`,
