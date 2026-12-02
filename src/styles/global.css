@@ -260,7 +260,10 @@ section { padding-top: 44px; }
 .theme-toggle svg { width: 16px; height: 16px; }
 html[data-theme="dark"] .moon-icon,
 html[data-theme="light"] .sun-icon { display: none; }
-.hero .theme-toggle { position: absolute; top: 20px; right: 0; }
+.toggles { display: flex; gap: 4px; }
+.hero .toggles { position: absolute; top: 20px; right: 0; }
+#sound-toggle[aria-pressed="true"] .sound-off,
+#sound-toggle[aria-pressed="false"] .sound-on { display: none; }
 
 .profile { display: flex; align-items: center; gap: 16px; }
 
@@ -752,6 +755,7 @@ html[data-theme="dark"] .astro-code span { color: var(--shiki-dark); }
     #music-player { padding-inline: 14px; }
     .banner-clock { right: 10px; bottom: 8px; }
     .profile { gap: 14px; }
+    .identity { padding-right: 60px; } /* keep the name clear of the two header buttons */
     .avatar { width: 72px; height: 72px; }
     .identity h1 { padding-right: 32px; }
     .entry { gap: 14px; padding: 18px 4px; }
