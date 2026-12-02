@@ -292,6 +292,7 @@ html[data-theme="light"] .sun-icon { display: none; }
 
 .bio { margin-top: 18px; font-size: var(--text-base); line-height: 1.65; color: var(--fg); max-width: 460px; }
 .bio p + p { color: var(--fg-2); font-size: var(--text-sm); margin-top: 4px; }
+.bio a { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
 
 .socials { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .icon-btn {
