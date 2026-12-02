@@ -498,7 +498,7 @@ details[open] > :not(summary) { animation: unfold 0.4s var(--ease); }
     -webkit-mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent);
     mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent);
 }
-.logo-track { display: flex; width: max-content; animation: logo-loop 40s linear infinite; }
+.logo-track { display: flex; width: max-content; animation: logo-loop 60s linear infinite; }
 .logo-strip:hover .logo-track { animation-play-state: paused; }
 /* Moving from -50% to 0 travels left to right */
 @keyframes logo-loop { from { transform: translateX(-50%); } to { transform: translateX(0); } }
